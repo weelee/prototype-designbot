@@ -37,7 +37,7 @@ body,
   font-size: .5625rem;
 }
 
-.bg-brand-primary {
+.bg-primary-default {
   background-color: #09A59A;
 }
 
@@ -62,23 +62,23 @@ body,
   background-color: #F1F6FE;
 }
 
-.bg-status-error {
+.bg-functional-error {
   background-color: #FF4040;
 }
 
-.bg-status-warning {
+.bg-functional-warning {
   background-color: #FFAE00;
 }
 
-.bg-status-success {
+.bg-functional-success {
   background-color: #57D07D;
 }
 
-.bg-status-info {
+.bg-functional-blue {
   background-color: #29BCEB;
 }
 
-.bg-status-indicator {
+.bg-functional-purple {
   background-color: #A368F9;
 }
 
