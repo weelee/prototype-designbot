@@ -1,0 +1,1146 @@
+(function () {
+
+  const staticData = [
+    {
+      "id": "640:37277",
+      "name": "BOT|S|color|Warning",
+      "styleType": "color",
+      "cssClassName": "color-warning",
+      "styles": {
+        "blendMode": "NORMAL",
+        "type": "SOLID",
+        "color": {
+          "r": 1,
+          "g": 0.6823529601097107,
+          "b": 0,
+          "a": 1
+        }
+      }
+    },
+    {
+      "id": "640:37278",
+      "name": "BOT|S|color|Error",
+      "styleType": "color",
+      "cssClassName": "color-error",
+      "styles": {
+        "blendMode": "NORMAL",
+        "type": "SOLID",
+        "color": {
+          "r": 1,
+          "g": 0.250980406999588,
+          "b": 0.250980406999588,
+          "a": 1
+        }
+      }
+    },
+    {
+      "id": "640:37279",
+      "name": "BOT|S|color|Success",
+      "styleType": "color",
+      "cssClassName": "color-success",
+      "styles": {
+        "blendMode": "NORMAL",
+        "type": "SOLID",
+        "color": {
+          "r": 0.34117648005485535,
+          "g": 0.8156862854957581,
+          "b": 0.4901960790157318,
+          "a": 1
+        }
+      }
+    },
+    {
+      "id": "230:915",
+      "name": "BOT|S|text|H1",
+      "styleType": "text",
+      "cssClassName": "text-h1",
+      "styles": {
+        "fontFamily": "Assistant",
+        "fontPostScriptName": "Assistant-Bold",
+        "fontWeight": 700,
+        "fontSize": 28,
+        "letterSpacing": 0,
+        "lineHeightPx": 32.8125,
+        "lineHeightPercent": 100,
+        "textAlignHorizontal": "LEFT"
+      }
+    },
+    {
+      "id": "230:923",
+      "name": "BOT|S|text|H2",
+      "styleType": "text",
+      "cssClassName": "text-h2",
+      "styles": {
+        "fontFamily": "Assistant",
+        "fontPostScriptName": "Assistant-Bold",
+        "fontWeight": 700,
+        "fontSize": 20,
+        "letterSpacing": 0,
+        "lineHeightPx": 23.4375,
+        "lineHeightPercent": 100,
+        "textAlignHorizontal": "LEFT"
+      }
+    },
+    {
+      "id": "230:927",
+      "name": "BOT|S|text|Subtitle",
+      "styleType": "text",
+      "cssClassName": "text-subtitle",
+      "styles": {
+        "fontFamily": "Assistant",
+        "fontPostScriptName": "Assistant-Bold",
+        "fontWeight": 700,
+        "fontSize": 16,
+        "letterSpacing": 0,
+        "lineHeightPx": 18.75,
+        "lineHeightPercent": 100,
+        "textAlignHorizontal": "LEFT"
+      }
+    },
+    {
+      "id": "1:381",
+      "name": "BOT|S|shadow|Elevation0",
+      "styleType": "shadow",
+      "cssClassName": "shadow-elevation0",
+      "styles": {
+        "boxShadow": {
+          "color": {
+            "r": 0.09019608050584793,
+            "g": 0.16862745583057404,
+            "b": 0.3019607961177826,
+            "a": 0.03999999910593033
+          },
+          "offset": {
+            "x": 0,
+            "y": 0
+          },
+          "radius": 2
+        }
+      }
+    },
+    {
+      "id": "1:382",
+      "name": "BOT|S|shadow|Elevation1",
+      "styleType": "shadow",
+      "cssClassName": "shadow-elevation1",
+      "styles": {
+        "boxShadow": {
+          "color": {
+            "r": 0.09019608050584793,
+            "g": 0.16862745583057404,
+            "b": 0.3019607961177826,
+            "a": 0.03999999910593033
+          },
+          "offset": {
+            "x": 0,
+            "y": 3
+          },
+          "radius": 2
+        }
+      }
+    },
+    {
+      "id": "1:383",
+      "name": "BOT|S|shadow|Elevation2",
+      "styleType": "shadow",
+      "cssClassName": "shadow-elevation2",
+      "styles": {
+        "boxShadow": {
+          "color": {
+            "r": 0.09019608050584793,
+            "g": 0.16862745583057404,
+            "b": 0.3019607961177826,
+            "a": 0.03999999910593033
+          },
+          "offset": {
+            "x": 0,
+            "y": 5
+          },
+          "radius": 3
+        }
+      }
+    },
+    {
+      "id": "1:384",
+      "name": "BOT|S|shadow|Elevation3",
+      "styleType": "shadow",
+      "cssClassName": "shadow-elevation3",
+      "styles": {
+        "boxShadow": {
+          "color": {
+            "r": 0.09019608050584793,
+            "g": 0.16862745583057404,
+            "b": 0.3019607961177826,
+            "a": 0.03999999910593033
+          },
+          "offset": {
+            "x": 0,
+            "y": 8
+          },
+          "radius": 5
+        }
+      }
+    },
+    {
+      "id": "1:385",
+      "name": "BOT|S|shadow|Elevation4",
+      "styleType": "shadow",
+      "cssClassName": "shadow-elevation4",
+      "styles": {
+        "boxShadow": {
+          "color": {
+            "r": 0.09019608050584793,
+            "g": 0.16862745583057404,
+            "b": 0.3019607961177826,
+            "a": 0.03999999910593033
+          },
+          "offset": {
+            "x": 0,
+            "y": 18
+          },
+          "radius": 12
+        }
+      }
+    },
+    {
+      "id": "1:386",
+      "name": "BOT|S|shadow|Elevation5",
+      "styleType": "shadow",
+      "cssClassName": "shadow-elevation5",
+      "styles": {
+        "boxShadow": {
+          "color": {
+            "r": 0.09019608050584793,
+            "g": 0.16862745583057404,
+            "b": 0.3019607961177826,
+            "a": 0.03999999910593033
+          },
+          "offset": {
+            "x": 0,
+            "y": 24
+          },
+          "radius": 18
+        }
+      }
+    },
+    {
+      "id": "1572:973",
+      "name": "BOT|C|button|MasterNormal",
+      "cssClassName": "button-masternormal",
+      "styles": {
+        "size": {
+          "x": 130.00050354003906,
+          "y": 36
+        },
+        "backgroundColor": {
+          "r": 0.03529411926865578,
+          "g": 0.6470588445663452,
+          "b": 0.6039215922355652,
+          "a": 1
+        },
+        "fills": [
+          {
+            "blendMode": "NORMAL",
+            "type": "SOLID",
+            "color": {
+              "r": 0.03529411926865578,
+              "g": 0.6470588445663452,
+              "b": 0.6039215922355652,
+              "a": 1
+            }
+          }
+        ],
+        "cornerRadius": 36,
+        "rectangleCornerRadii": [
+          36,
+          36,
+          36,
+          36
+        ],
+        "paddingTop": 9,
+        "paddingRight": 20,
+        "paddingBottom": 9,
+        "paddingLeft": 20
+      },
+      "children": [
+        {
+          "name": "BOT|icon",
+          "cssClassName": "icon",
+          "styles": {
+            "size": {
+              "x": 12,
+              "y": 12
+            },
+            "backgroundColor": {
+              "r": 0,
+              "g": 0,
+              "b": 0,
+              "a": 0
+            }
+          }
+        },
+        {
+          "name": "BOT|label",
+          "cssClassName": "label",
+          "styles": {
+            "fontFamily": "Assistant",
+            "fontPostScriptName": "Assistant-Bold",
+            "fontWeight": 700,
+            "fontSize": 14,
+            "textCase": "TITLE",
+            "letterSpacing": 0,
+            "lineHeightPx": 16.40625,
+            "lineHeightPercent": 100,
+            "textAlignHorizontal": "LEFT",
+            "paragraphSpacing": 12
+          }
+        },
+        {
+          "name": "BOT|loader",
+          "cssClassName": "loader",
+          "styles": {
+            "size": {
+              "x": 16,
+              "y": 16
+            },
+            "backgroundColor": {
+              "r": 0,
+              "g": 0,
+              "b": 0,
+              "a": 0
+            }
+          }
+        },
+        {
+          "name": "BOT|carrot",
+          "cssClassName": "carrot",
+          "styles": {
+            "size": {
+              "x": 12.000499725341797,
+              "y": 12
+            },
+            "backgroundColor": {
+              "r": 0,
+              "g": 0,
+              "b": 0,
+              "a": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "1572:985",
+      "name": "BOT|C|button|MasterCompact",
+      "cssClassName": "button-mastercompact",
+      "styles": {
+        "size": {
+          "x": 122,
+          "y": 28
+        },
+        "backgroundColor": {
+          "r": 0.03529411926865578,
+          "g": 0.6470588445663452,
+          "b": 0.6039215922355652,
+          "a": 1
+        },
+        "fills": [
+          {
+            "blendMode": "NORMAL",
+            "type": "SOLID",
+            "color": {
+              "r": 0.03529411926865578,
+              "g": 0.6470588445663452,
+              "b": 0.6039215922355652,
+              "a": 1
+            }
+          }
+        ],
+        "cornerRadius": 28,
+        "rectangleCornerRadii": [
+          36,
+          36,
+          36,
+          36
+        ],
+        "paddingTop": 5,
+        "paddingRight": 16,
+        "paddingBottom": 5,
+        "paddingLeft": 16
+      },
+      "children": [
+        {
+          "name": "BOT|icon",
+          "cssClassName": "icon",
+          "styles": {
+            "size": {
+              "x": 12,
+              "y": 12
+            },
+            "backgroundColor": {
+              "r": 0,
+              "g": 0,
+              "b": 0,
+              "a": 0
+            }
+          }
+        },
+        {
+          "name": "BOT|label",
+          "cssClassName": "label",
+          "styles": {
+            "fontFamily": "Assistant",
+            "fontPostScriptName": "Assistant-Bold",
+            "fontWeight": 700,
+            "fontSize": 14,
+            "textCase": "TITLE",
+            "letterSpacing": 0,
+            "lineHeightPx": 16.40625,
+            "lineHeightPercent": 100,
+            "textAlignHorizontal": "LEFT",
+            "paragraphSpacing": 12
+          }
+        },
+        {
+          "name": "BOT|loader",
+          "cssClassName": "loader",
+          "styles": {
+            "size": {
+              "x": 16,
+              "y": 16
+            },
+            "backgroundColor": {
+              "r": 0,
+              "g": 0,
+              "b": 0,
+              "a": 0
+            }
+          }
+        },
+        {
+          "name": "BOT|carrot",
+          "cssClassName": "carrot",
+          "styles": {
+            "size": {
+              "x": 12,
+              "y": 12
+            },
+            "backgroundColor": {
+              "r": 0,
+              "g": 0,
+              "b": 0,
+              "a": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "2686:63262",
+      "name": "BOT|C|Checkbox|ToggleWithLabel",
+      "cssClassName": "checkbox-togglewithlabel",
+      "styles": {
+        "size": {
+          "x": 36,
+          "y": 24
+        },
+        "backgroundColor": {
+          "r": 0,
+          "g": 0,
+          "b": 0,
+          "a": 0
+        },
+        "fills": [
+          {
+            "blendMode": "NORMAL",
+            "visible": false,
+            "type": "SOLID",
+            "color": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 1
+            }
+          }
+        ]
+      },
+      "children": [
+        {
+          "name": "BOT|after",
+          "cssClassName": "after",
+          "styles": {
+            "size": {
+              "x": 28,
+              "y": 16
+            },
+            "fills": [
+              {
+                "blendMode": "NORMAL",
+                "type": "SOLID",
+                "color": {
+                  "r": 0.5607843399047852,
+                  "g": 0.6117647290229797,
+                  "b": 0.7058823704719543,
+                  "a": 1
+                }
+              }
+            ],
+            "cornerRadius": 10,
+            "rectangleCornerRadii": [
+              10,
+              10,
+              10,
+              10
+            ]
+          }
+        },
+        {
+          "name": "BOT|before",
+          "cssClassName": "before",
+          "styles": {
+            "size": {
+              "x": 14,
+              "y": 14
+            },
+            "fills": [
+              {
+                "blendMode": "NORMAL",
+                "type": "SOLID",
+                "color": {
+                  "r": 1,
+                  "g": 1,
+                  "b": 1,
+                  "a": 1
+                }
+              }
+            ],
+            "cornerRadius": 16,
+            "rectangleCornerRadii": [
+              16,
+              16,
+              16,
+              16
+            ]
+          }
+        },
+        {
+          "name": "BOT|label",
+          "cssClassName": "label",
+          "styles": {
+            "fontFamily": "Assistant",
+            "fontPostScriptName": "Assistant-Regular",
+            "fontWeight": 400,
+            "fontSize": 14,
+            "letterSpacing": 0,
+            "lineHeightPx": 16.40625,
+            "lineHeightPercent": 100,
+            "textAlignHorizontal": "LEFT"
+          }
+        }
+      ]
+    },
+    {
+      "id": "2788:20688",
+      "name": "BOT|C|Tabs|Master",
+      "cssClassName": "tabs-master",
+      "styles": {
+        "size": {
+          "x": 90,
+          "y": 40
+        },
+        "backgroundColor": {
+          "r": 0.5607843399047852,
+          "g": 0.6117647290229797,
+          "b": 0.7058823704719543,
+          "a": 0.15000000596046448
+        },
+        "fills": [
+          {
+            "opacity": 0.15000000596046448,
+            "blendMode": "NORMAL",
+            "type": "SOLID",
+            "color": {
+              "r": 0.5607843399047852,
+              "g": 0.6117647290229797,
+              "b": 0.7058823704719543,
+              "a": 1
+            }
+          }
+        ],
+        "rectangleCornerRadii": [
+          8,
+          8,
+          0,
+          0
+        ]
+      },
+      "children": [
+        {
+          "name": "BOT|label",
+          "cssClassName": "label",
+          "styles": {
+            "fontFamily": "Assistant",
+            "fontPostScriptName": "Assistant-Bold",
+            "fontWeight": 700,
+            "fontSize": 14,
+            "textCase": "TITLE",
+            "letterSpacing": 0,
+            "lineHeightPx": 16.40625,
+            "lineHeightPercent": 100,
+            "textAlignHorizontal": "CENTER",
+            "paragraphSpacing": 12
+          }
+        },
+        {
+          "name": "BOT|Icon",
+          "cssClassName": "icon",
+          "styles": {
+            "size": {
+              "x": 20,
+              "y": 28
+            },
+            "backgroundColor": {
+              "r": 0,
+              "g": 0,
+              "b": 0,
+              "a": 0
+            },
+            "fills": [
+              {
+                "blendMode": "NORMAL",
+                "visible": false,
+                "type": "SOLID",
+                "color": {
+                  "r": 1,
+                  "g": 1,
+                  "b": 1,
+                  "a": 1
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "BOT|active",
+          "cssClassName": "active",
+          "styles": {
+            "size": {
+              "x": 90,
+              "y": 2
+            },
+            "fills": [
+              {
+                "blendMode": "NORMAL",
+                "type": "SOLID",
+                "color": {
+                  "r": 0.03529411926865578,
+                  "g": 0.6470588445663452,
+                  "b": 0.6039215922355652,
+                  "a": 1
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ];
+
+  const VERBIAGE = {
+    btnNormal: "Execute Design Bot",
+    btnLoading: "Downloading...",
+  };  
+
+  const FILE_ID = 'AMeqNtcKKLoCWLJJUHOZSq';
+  const API_KEY = '57504-1e9abc79-20d1-4469-ac44-8cf7e48b9c6d';
+
+  const TYPE_STYLES = {
+    root: [
+      'size',
+      'backgroundColor',
+      'fills',
+      'cornerRadius',
+      'rectangleCornerRadii',
+      'paddingTop',
+      'paddingRight',
+      'paddingBottom',
+      'paddingLeft',
+    ],
+    text: [
+      'fontFamily',
+      'fontPostScriptName',
+      'fontWeight',
+      'fontSize',
+      'textCase',
+      'letterSpacing',
+      'lineHeightPx',
+      'lineHeightPercent',
+      'textAlignHorizontal',
+      'paragraphSpacing'
+    ],
+    effect: {
+      DROP_SHADOW: [
+        'color',
+        'offset',
+        'radius',
+      ]
+    },
+    container: [
+      'size',
+      'backgroundColor',
+      'fills',
+      'cornerRadius',
+      'rectangleCornerRadii',
+      'paddingTop',
+      'paddingRight',
+      'paddingBottom',
+      'paddingLeft',
+    ],
+  };
+  
+  const ALIAS_TYPE = {
+    DROP_SHADOW: "boxShadow",
+  };
+  
+  let btnBot;
+  let btnDismissModal;
+  let modalBot;
+  let areaResults;
+  
+  const downloadDoc = async (apiKey, id) => {
+    const params = {
+      headers: { 'X-FIGMA-TOKEN': apiKey }
+    };
+  
+    const url = `https://api.figma.com/v1/files/${id}?geometry=paths`;
+    const res = await fetch (url, params);
+    const obj = await res.json ();
+  
+    return obj;
+  }
+
+  const getNodeFx = (node, styles) => {
+    node.effects.forEach (
+      (fx) => {
+        let name = ALIAS_TYPE[fx.type] || fx.type;
+  
+        if (!styles[name]) {
+          styles[name] = {};
+        }
+  
+        TYPE_STYLES.effect[fx.type].forEach (
+          (style) => {
+            if (fx[style]) {
+              styles[name][style] = fx[style];
+            }
+          }
+        );
+      }
+    );
+  }
+
+  const getNodeStyle = (node) => {
+    let styles = {};
+  
+    switch (node.styleType) {
+  
+      case 'color':
+        return node.fills[0];
+      
+      case 'text':
+        TYPE_STYLES.text.forEach (
+          (style) => {
+            if (node.style[style] !== undefined) {
+              styles[style] = node.style[style];
+            }
+          }
+        );
+        break;
+  
+      case 'shadow':
+        break;
+  
+      default:
+        console.log (node);
+        break;
+    }
+  
+    getNodeFx (node, styles);
+  
+    return styles;
+  }
+  
+  const getChildrenStyle = (node) => {
+    let children = [];
+    
+    node.children.forEach (
+      (child) => {
+        children = children.concat (
+          drilldownNodesByName (child, "BOT|")
+        );
+      }
+    );
+  
+    let styleChildren = [];
+    
+    children.forEach (
+      (child) => {
+        let nameparts = child.name.split ("|");
+        let objStyleChild = {
+          name: child.name,
+          cssClassName: `${(nameparts[1]).toLowerCase ()}`,
+          styles: {},
+        };
+  
+        switch (child.type.toLowerCase ()) {
+  
+          case "text":
+            TYPE_STYLES.text.forEach (
+              (style) => {
+                if (child.style[style] !== undefined) {
+                  objStyleChild.styles[style] = child.style[style];
+                }
+              }
+            );
+            break;
+  
+          default:
+            TYPE_STYLES.root.forEach (
+              (style) => {
+                if (child[style] !== undefined) {
+                  if (Array.isArray (child[style]) && child[style].length === 0) {
+                    
+                  }
+                  else {
+                    objStyleChild.styles[style] = child[style];
+                  }
+                }
+              }
+            );
+            break;
+        }
+  
+        styleChildren.push (objStyleChild);
+      }
+    );
+  
+    return styleChildren;
+  }
+  
+  const getContainerStyle = (node, name = "Content") => {
+    let children = [];
+    node.children.forEach (
+      (child) => {
+        children = children.concat (
+          drilldownNodesByName (child, name)
+        );
+      }
+    );
+  
+    let styles = {};
+  
+    children.forEach (
+      (child) => {
+        TYPE_STYLES.container.forEach (
+          (style) => {
+            if (child[style] !== undefined) {
+              if (Array.isArray (child[style]) && child[style].length === 0) {
+                    
+              }
+              else {
+                styles[style] = child[style];
+              }
+            }
+          }
+        );
+  
+        getNodeFx (child, styles);
+      }
+    );
+  
+    return styles;
+  }
+
+  const refactorNode = (node) => {
+    let nameparts = node.name.split ("|");
+  
+    let baseNode = {
+      id: node.id,
+      name: node.name,
+    };
+  
+    switch (nameparts[1]) {
+      case "S":
+        baseNode.styleType = node.styleType = nameparts[2];
+        baseNode.cssClassName = `${nameparts[2].toLowerCase ()}-${nameparts[3].toLowerCase ()}`;
+        baseNode.styles = getNodeStyle (node);
+        break;
+      
+      case "C":
+        baseNode.styleType = `component`;
+        baseNode.cssClassName = `${nameparts[2].toLowerCase ()}${nameparts[3] ? '-' + nameparts[3].toLowerCase () : ''}`;
+        baseNode.styles = getContainerStyle (node);
+        baseNode.children = getChildrenStyle (node);
+        break;
+    }
+  
+    return baseNode;
+  }
+
+  const isThisTheNodeWeAreLookingFor = (item, search) => {
+    return item.name && item.name.indexOf (search) > -1 && item.type !== "INSTANCE";
+  }
+  
+  const drilldownNodesByName = (item, search) => {
+    let nodes = [];
+  
+    if (item) {
+      if (isThisTheNodeWeAreLookingFor (item, search)) {
+        nodes = nodes.concat ([item]);
+      }
+      else {
+        if (item.children) {
+          item.children.forEach (
+            (child) => {
+              nodes = nodes.concat (drilldownNodesByName (child, search));
+            }
+          );
+        }
+      }
+    }
+  
+    return nodes;
+  }
+
+  const getDocNodes = async (doc) => {
+    let styles = drilldownNodesByName (doc.document, "BOT|S");
+    let nodes = [];
+  
+    styles.forEach (
+      (node, index) => {
+        node = refactorNode (node);
+        nodes.push (node);
+      }
+    );
+  
+    let components = drilldownNodesByName (doc.document, "BOT|C");
+    components.forEach (
+      (node, index) => {
+        node = refactorNode (node);
+        nodes.push (node);
+      }
+    );
+  
+    return nodes;
+  }
+
+  const roundColourValue = (objColour) => {
+    objColour.r = Math.round (objColour.r * 255);
+    objColour.g = Math.round (objColour.g * 255);
+    objColour.b = Math.round (objColour.b * 255);
+
+    return objColour;
+  }
+
+  const appendToResult = (string) => {
+    areaResults.innerHTML += `<div><code>${string}</code></div>`;
+  }
+
+  const validateColours = (item) => {
+
+    roundColourValue (item.styles.color);
+
+    let patt_rgb_a = /(rgba)\((\d+)\,\s*(\d+)\,\s*(\d+)\,\s*(\S+)\)|(rgb)\((\d+)\,\s*(\d+)\,\s*(\d+)\)/;
+
+    let className = `.text-${item.cssClassName}`;
+    let texts = document.querySelectorAll (className);
+    if (texts.length === 0) {
+      appendToResult (`<b>${item.name}</b> - <span class="text-secondary">elements not found</span>`)
+    }
+    texts.forEach (
+      (e) => {
+        let estyle = window.getComputedStyle (e);
+        let m = patt_rgb_a.exec (estyle.color);
+        if (m[1] && m[1] === "rgba") {
+          if (m[2] != item.styles.color.r || m[3] != item.styles.color.g || m[4] != item.styles.color.b || m[5] != item.styles.color.a) {
+            e.classList.add ("bot-error");
+            appendToResult (`${e} fail`);
+          }
+        }
+        else if (m[6] && m[1] === "rgb") {
+          if (m[7] != item.styles.color.r || m[8] != item.styles.color.g || m[9] != item.styles.color.b) {
+            e.classList.add ("bot-error");
+            appendToResult (`${e} fail`);
+          }
+        }
+      }
+    );
+    
+    className = `.bg-${item.cssClassName}`;
+    let bgs = document.querySelectorAll (className);
+    if (bgs.length === 0) {
+      appendToResult (`${item.name} - <span class="text-secondary">elements not found</span>`)
+    }
+    bgs.forEach (
+      (e) => {
+        let estyle = window.getComputedStyle (e);
+        let m = patt_rgb_a.exec (estyle.backgroundColor);
+        if (m[1] && m[1] === "rgba") {
+          if (m[2] != item.styles.color.r || m[3] != item.styles.color.g || m[4] != item.styles.color.b || m[5] != item.styles.color.a) {
+            e.classList.add ("bot-error");
+            appendToResult (`${e.tagName } ${e.className} <b class="text-white bg-danger">fail</b>`);
+          }
+        }
+        else if (m[6] && m[6] === "rgb") {
+          if (m[7] != item.styles.color.r || m[8] != item.styles.color.g || m[9] != item.styles.color.b) {
+            e.classList.add ("bot-error");
+            appendToResult (`${e.tagName } ${e.className} <b class="text-white bg-danger">fail</b>`);
+          }
+        }
+      }
+    );
+  }
+
+  const validateText = (item) => {
+    let fonts = document.querySelectorAll (`.${item.cssClassName}`);
+    if (fonts.length === 0) {
+      appendToResult (`<b>${item.name}</b> - <span class="text-secondary">elements not found</span>`)
+    }
+    fonts.forEach (
+      (e) => {
+        e.classList.remove ("bot-error");
+        let estyle = window.getComputedStyle (e);
+        Object.keys (item.styles).some (
+          (style) => {
+            if (estyle[style]) {
+              if (!estyle[style].includes (item.styles[style])) {
+                e.classList.add ("bot-error");
+                appendToResult (`${e.tagName} ${e.className} <b class="bg-danger text-white">fail</b>: ${style} ${estyle[style]} | ${item.styles[style]}`);
+              }
+            }
+          }
+        );
+      }
+    );
+  }
+
+  const validateShadow = (item) => {
+    console.log (item.styles);
+    let elements = document.querySelectorAll (`.${item.cssClassName}`);
+    if (elements.length === 0) {
+      appendToResult (`<b>${item.name}</b> - <span class="text-secondary">elements not found</span>`)
+    }
+    elements.forEach (
+      (e) => {
+        let estyle = window.getComputedStyle (e);
+
+      }
+    );
+  }
+
+  const validateDocument = (data) => {
+    data.forEach (
+      (item) => {
+        switch (item.styleType) {
+          case 'color':
+            validateColours (item);
+            break;
+
+          case 'text':
+            validateText (item);
+            break;
+
+          case 'shadow':
+            validateShadow (item);
+            break;
+
+          case 'component':
+            break;
+        }
+      }
+    );
+  }
+
+  const setBtnLock = (locked = false) => {
+    btnBot.innerHTML = locked ? VERBIAGE.btnLoading : VERBIAGE.btnNormal;
+    btnBot.disabled = locked ? true : false;
+  }
+
+  const displayModal = (show = false) => {
+    if (show) {
+      modalBot.classList.remove ("d-none");
+      document.body.scrollTop = 0;
+      document.body.style.overflowY = "hidden";
+    }
+    if (!show) {
+      modalBot.classList.add ("d-none");
+      document.body.style.overflowY = "";
+    }
+  }
+
+  const startBot = async () => {
+
+    setBtnLock (true);
+    
+    console.log ('Downloading Figma file...');
+    const doc = await downloadDoc (API_KEY, FILE_ID);
+    // fs.writeFileSync ('figma.json', JSON.stringify (doc, 0, 2));
+    // const doc = JSON.parse (fs.readFileSync ('figma.json', 'utf-8'));
+    
+    console.log ('Extracting bot data from Figma file...');
+    let dataBot = await getDocNodes (doc);
+    
+    // fs.writeFileSync ('dump/nodes.json', JSON.stringify (nodes, 0, 2));
+  
+    setBtnLock (false);
+
+    return dataBot;
+  }
+
+  const fakeBot = () => {
+    return JSON.parse (JSON.stringify (staticData));
+  }
+
+  const runUiDesignTest = (data) => {
+    areaResults.innerHTML = "";
+    validateDocument (data);
+    displayModal (true);
+  }
+
+  const onClickDismissModal = () => {
+    displayModal (false);
+  }
+
+  const onClickStartBot = async () => {
+    // let dataBot = await startBot ();
+    let dataBot = fakeBot ();
+    runUiDesignTest (dataBot);
+  }
+  
+  const setupUi = () => {
+
+    areaResults = document.getElementById ('content-results');
+
+    modalBot = document.getElementById ('modal-bot');
+    displayModal (false);
+
+    btnDismissModal = document.getElementById ('modal-dismiss');
+    btnDismissModal.addEventListener (
+      'click',
+      onClickDismissModal
+    );
+    
+    btnBot = document.getElementById ('buttonDesignBot');
+    btnBot.innerHTML = VERBIAGE.btnNormal;
+    btnBot.addEventListener (
+      'click',
+      onClickStartBot
+    );
+  }
+
+  document.addEventListener (
+    'DOMContentLoaded',
+    setupUi
+  );
+
+})()

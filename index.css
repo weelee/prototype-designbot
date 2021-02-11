@@ -9,6 +9,22 @@ body,
   color: #394457;
 }
 
+code {
+  color: #000;
+}
+
+.z-1 {
+  z-index: 1;
+}
+
+.z-0 {
+  z-index: 0;
+}
+
+.flex-grow-2 {
+  flex-grow: 2;                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          
+}
+
 .bold {
   font-weight: bold;
 }
@@ -37,8 +53,9 @@ body,
   font-size: .5625rem;
 }
 
-.bg-primary-default {
+.bg-brand-primary {
   background-color: #09A59A;
+  /* background-color: #09bb90; */
 }
 
 .bg-brand-primary.disabled {
@@ -71,7 +88,8 @@ body,
 }
 
 .bg-functional-success {
-  background-color: #57D07D;
+  /* background-color: #57D07D; */
+  background-color: #50D070;
 }
 
 .bg-functional-blue {
@@ -80,6 +98,10 @@ body,
 
 .bg-functional-purple {
   background-color: #A368F9;
+}
+
+.bg-modal-curtain {
+  background-color: rgba(128,128,128,.7);
 }
 
 .rounded-card {
@@ -103,18 +125,18 @@ body,
   border-color: #B1BACB;
 }
 
-.p-button {
-  padding-top: .3125rem;
-  padding-right: 1rem;
-  padding-bottom: .3125rem;
-  padding-left: 1rem;
-}
-
-.btn-lg.p-button {
+.btn {
   padding-top: .5625rem;
   padding-right: 1.25rem;
   padding-bottom: .5625rem;
   padding-left: 1.25rem;
+}
+
+.btn.btn-compact {
+  padding-top: .3125rem;
+  padding-bottom: .3125rem;
+  padding-right: 1rem;
+  padding-left: 1rem;
 }
 
 .border-dashed {
@@ -128,4 +150,68 @@ body,
 
 .form-group label {
   font-weight: 600;
+}
+
+.check-custom {
+  position: relative;
+}
+
+.check-custom .input-check {
+  opacity: 0;
+  width: 0;
+  height: 0;
+  margin: 0;
+}
+
+.check-custom.check-toggle .input-label {
+  position: relative;
+  margin-bottom: 0;
+  padding-left: 2.5rem;
+  display: block;
+  cursor: pointer
+}
+
+.check-custom.check-toggle .input-label::before {
+  content: "";
+  position: absolute;
+  top: .25rem;
+  left: 0;
+  display: inline-block;
+  vertical-align: top;
+  width: 1.75rem;
+  height: 1rem;
+  background-color: #8F9CB4;
+  border-radius: 1rem;
+}
+
+.check-custom.check-toggle .input-label::after {
+  content: "";
+  display: block;
+  border-radius: 99999px;
+  background-color: #fff;
+  width: .875rem;
+  height: .875rem;
+  position: absolute;
+  left: 1px;
+  top: calc(.25rem + 1px);
+  transition: left .3s;
+}
+
+.check-custom.check-toggle .input-check:checked ~ .input-label::before {
+  background-color: #09A59A;
+}
+
+.check-custom.check-toggle .input-check:checked ~ .input-label::after {
+  left: calc(.875rem - 1px);
+}
+
+.wh-modal-content {
+  width: 90vw;
+  max-height: 90vh;
+}
+
+.bot-error {
+  outline-color: #FF0000;
+  outline-style: dotted;
+  outline-width: 4px;
 }

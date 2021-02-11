@@ -7,9 +7,11 @@
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
     <link rel="stylesheet" href="index.css">
 
+    <script src="designbot.js"></script>
+
     <title>Test HTML Page for Figma API - Kinesso</title>
   </head>
-  <body>
+  <body class="position-relative">
 
     <div class="bg-white shadow mb-4">
       <div class="container py-3">
@@ -19,9 +21,9 @@
 
     <div class="container">
 
-      <h1 class="font-size-h1">Heading 1</h1>
+      <h1 class="text-h1 font-size-h1 bold">Heading 1</h1>
 
-      <h2 class="font-size-h2">Elements:</h2>
+      <h2 class="text-h2 font-size-h2 bold">Elements:</h2>
 
       <div class="py-2 mb-4 rounded-card shadow bg-white">
         <div class="px-3 py-2">
@@ -33,6 +35,13 @@
             <p>Everything that the card wants to say goes inside here</p>
           </div>
         </div> 
+      </div>
+
+      <div class="my-5">
+        <div class="checkbox-togglewithlabel check-custom check-toggle">
+          <input type="checkbox" class="input-check" name="current-check" id="current-check" value="1">
+          <label class="label checkbox-togglewithlabel input-label" for="current-check">Toggle Checkbox</label>
+        </div>
       </div>
 
       <h2 class="font-size-h2">Grid test zone:</h2>
@@ -47,7 +56,9 @@
               <div class="p-3 rounded-card bg-neutral-light">
                 <p>This is the card content</p>
                 <p>Everything that the card wants to say goes inside here</p>
-                <button class="btn p-button bg-functional-error text-white rounded-button font-size-body-2 bold">Dangerous!</button>
+                <button class="button-mastercompact bg-color-danger btn btn-compact bg-functional-error text-white rounded-button font-size-body-2 bold">
+                  <span class="label">Dangerous!</span>
+                </button>
               </div>
             </div> 
           </div>
@@ -62,7 +73,10 @@
               <div class="p-3 rounded-card bg-neutral-light">
                 <p>This is the card content</p>
                 <p>Everything that the card wants to say goes inside here</p>
-                <button class="btn btn-lg p-button bg-functional-warning text-white rounded-button font-size-body-2 bold">Borderline large button!</button>
+                <button class="button-masternormal bg-color-warning btn bg-functional-warning text-white rounded-button font-size-body-2 bold">
+                  <span class="label">Warning!</span>
+                  <small class="carrot ml-2">&#9660;</small>
+                </button>
               </div>
             </div> 
           </div>
@@ -72,7 +86,11 @@
           <div class="upload w-100 p-3 mb-4 rounded-card border-dashed border-interactive d-flex align-items-center justify-content-center">
 
             <div class="w-100 text-center">
-              <p><button class="btn rounded-button p-button bg-primary-default text-white bold">Browse</button></p>
+              <p>
+                <button class="button-masternormal btn rounded-button p-button bg-brand-primary text-white bold">
+                  <span class="label">Browse</span>
+                </button>
+              </p>
               <p><label class="font-size-body-2">Upload your stuff here. Yes, right here. Within the dotted lines.</label></p>
             </div>
 
@@ -92,29 +110,76 @@
         </div>
 
         <div class="col-12 col-md-5 col-lg-4">
-          <div class="py-2 px-3 bg-functional-success text-white text-center">The operation completed successfully</div>
+          <div class="bg-color-success py-2 px-3 bg-functional-success text-white text-center">The operation completed successfully</div>
+        </div>
+
+        <div class="col-12 col-md-5 col-lg-4">
+          <div class="bg-color-warning py-2 px-3 bg-functional-warning text-white text-center">The operation had some issues</div>
         </div>
 
       </div>
 
       <div class="mb-4">
-        <div class="shadow-lg rounded-base bg-functional-purple text-white py-3 px-4">
+        <div class="shadow-elevation1 shadow-lg rounded-base bg-functional-purple text-white py-3 px-4">
           <b>Hey!</b> What are you looking at?
         </div>
       </div>
 
       <div class="mb-4">
-        <div class="shadow-lg rounded-base bg-functional-error text-white py-3 px-4">
+        <div class="shadow-elevation3 bg-color-error shadow-lg rounded-base bg-functional-error text-white py-3 px-4">
           <b>Uh-oh</b> I need your attention here.
         </div>
       </div>
 
       <div class="mb-4">
-        <div class="shadow-lg rounded-base bg-functional-blue text-white py-3 px-4">
+        <div class="shadow-eleshadow-lg rounded-base bg-functional-blue text-white py-3 px-4">
           I would like to inform you about this informational toast.
         </div>
       </div>
 
+    </div>
+
+    <div 
+      class="position-fixed rounded-lg z-1 p-2 bg-neutral-light shadow"
+      style="top:1rem; right:1rem;"
+    >
+      <button 
+        id="buttonDesignBot"
+        class="btn btn-sm btn-primary text-uppercase bold"
+      >Start</button>
+    </div>
+
+    <div 
+      id="modal-bot"
+      class="position-fixed z-1 w-100 h-100 bg-modal-curtain d-none"
+      style="top:0; left:0;"
+    >
+      <div class="d-flex align-items-center justify-content-center h-100">
+
+        <div class="wh-modal-content">
+          <div class="wh-modal-content p-4 bg-white rounded shadow d-flex flex-column">
+            <div class="flex-shrink-0">
+              <h3 class="text-h3">Test Results</h3>
+            </div>
+
+            <div class="flex-grow-1 overflow-auto mt-3 mb-4">
+              <div id="content-results" class="bg-neutral-light p-3">
+                <p>Morbi eros diam, consectetur vitae mollis accumsan, sodales posuere mauris. Ut in arcu vel enim mollis luctus. Sed at diam venenatis, bibendum arcu rhoncus, mollis eros. Ut porta quam eu tortor suscipit, ac vehicula lorem convallis. Nulla erat tortor, gravida non viverra sit amet, condimentum eu mauris. Donec vehicula id est eget eleifend. Nunc vehicula ipsum vitae tortor aliquet, ut malesuada mi imperdiet. Praesent ac eleifend massa, id porttitor sapien. Maecenas in dolor rhoncus, vehicula massa non, tristique justo. Nulla id ante non nisi volutpat faucibus ut vitae mauris. Sed auctor luctus mi, et tincidunt nulla pretium at. Ut gravida tellus id ex commodo commodo. Morbi dictum at augue eu finibus. Curabitur porttitor ultricies efficitur. Donec lobortis quis eros eu gravida.</p>
+                <p>Morbi eros diam, consectetur vitae mollis accumsan, sodales posuere mauris. Ut in arcu vel enim mollis luctus. Sed at diam venenatis, bibendum arcu rhoncus, mollis eros. Ut porta quam eu tortor suscipit, ac vehicula lorem convallis. Nulla erat tortor, gravida non viverra sit amet, condimentum eu mauris. Donec vehicula id est eget eleifend. Nunc vehicula ipsum vitae tortor aliquet, ut malesuada mi imperdiet. Praesent ac eleifend massa, id porttitor sapien. Maecenas in dolor rhoncus, vehicula massa non, tristique justo. Nulla id ante non nisi volutpat faucibus ut vitae mauris. Sed auctor luctus mi, et tincidunt nulla pretium at. Ut gravida tellus id ex commodo commodo. Morbi dictum at augue eu finibus. Curabitur porttitor ultricies efficitur. Donec lobortis quis eros eu gravida.</p>
+                <p>Morbi eros diam, consectetur vitae mollis accumsan, sodales posuere mauris. Ut in arcu vel enim mollis luctus. Sed at diam venenatis, bibendum arcu rhoncus, mollis eros. Ut porta quam eu tortor suscipit, ac vehicula lorem convallis. Nulla erat tortor, gravida non viverra sit amet, condimentum eu mauris. Donec vehicula id est eget eleifend. Nunc vehicula ipsum vitae tortor aliquet, ut malesuada mi imperdiet. Praesent ac eleifend massa, id porttitor sapien. Maecenas in dolor rhoncus, vehicula massa non, tristique justo. Nulla id ante non nisi volutpat faucibus ut vitae mauris. Sed auctor luctus mi, et tincidunt nulla pretium at. Ut gravida tellus id ex commodo commodo. Morbi dictum at augue eu finibus. Curabitur porttitor ultricies efficitur. Donec lobortis quis eros eu gravida.</p>
+              </div>
+            </div>
+
+            <div class="flex-shrink-0 text-center">
+              <button 
+                id="modal-dismiss"
+                class="btn rounded-button btn-info bold"
+              >OK &mdash; dismiss</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
     </div>
 
   </body>

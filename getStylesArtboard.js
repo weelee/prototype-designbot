@@ -99,6 +99,7 @@ function getFontStyles(stylesArtboard) {
   const fontStyles = {};
   // get "spacers" artboard
   const fonts = stylesArtboard.filter(item => {
+    console.log (item.name);
     return item.name.toLowerCase ().includes ("typography");
   });
 
@@ -206,13 +207,15 @@ function onResolveQueryFigmaApi (figmaTreeStructure) {
 
   const items = figmaTreeStructure.document.children.filter(
     item => {
-      return item.name.toLowerCase ().includes ("ui atoms");
+      return item.name.toLowerCase ().includes ("color");
     }
   );
 
   if (items.length === 0) {
     return;
   }
+
+  console.log (items);
 
   const stylesArtboard = items[0].children;
 
@@ -243,6 +246,6 @@ async function getStylesArtboard (figmaApiKey, figmaId) {
 
 getStylesArtboard (
   '57504-1e9abc79-20d1-4469-ac44-8cf7e48b9c6d',
-  'igt15f0WAq1LrLl6j6tkmP'
+  'AMeqNtcKKLoCWLJJUHOZSq'
 );
 

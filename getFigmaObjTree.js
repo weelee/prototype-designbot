@@ -7,8 +7,7 @@ async function getFigmaObjTree (figmaApiKey, figmaId) {
   });
   let figmaTreeStructure = await result.json();
 
-  // document.getElementById ('output').innerHTML = JSON.stringify (figmaTreeStructure);
-  document.getElementById ('output').innerHTML = 'See console output';
+  // document.getElementById ('output').innerHTML = JSON.stringify (figmaTreeStructure, null, 2);
   console.log (figmaTreeStructure);
 }
 
