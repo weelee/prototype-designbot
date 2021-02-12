@@ -210,6 +210,10 @@ code {
   max-height: 90vh;
 }
 
+.shadow-1 {
+  box-shadow: 0px 3px 2px rgba(23, 43, 77, 0.04), 0px 5px 3px rgba(23, 43, 77, 0.08);
+}
+
 .bot-error {
   outline-color: #FF0000;
   outline-style: dotted;

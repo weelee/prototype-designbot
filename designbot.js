@@ -103,19 +103,34 @@
       "styleType": "shadow",
       "cssClassName": "shadow-elevation0",
       "styles": {
-        "boxShadow": {
-          "color": {
-            "r": 0.09019608050584793,
-            "g": 0.16862745583057404,
-            "b": 0.3019607961177826,
-            "a": 0.03999999910593033
+        "boxShadow": [
+          {
+            "color": {
+              "r": 0.09019608050584793,
+              "g": 0.16862745583057404,
+              "b": 0.3019607961177826,
+              "a": 0.07999999821186066
+            },
+            "offset": {
+              "x": 0,
+              "y": 3
+            },
+            "radius": 2
           },
-          "offset": {
-            "x": 0,
-            "y": 0
-          },
-          "radius": 2
-        }
+          {
+            "color": {
+              "r": 0.09019608050584793,
+              "g": 0.16862745583057404,
+              "b": 0.3019607961177826,
+              "a": 0.03999999910593033
+            },
+            "offset": {
+              "x": 0,
+              "y": 0
+            },
+            "radius": 2
+          }
+        ]
       }
     },
     {
@@ -124,19 +139,34 @@
       "styleType": "shadow",
       "cssClassName": "shadow-elevation1",
       "styles": {
-        "boxShadow": {
-          "color": {
-            "r": 0.09019608050584793,
-            "g": 0.16862745583057404,
-            "b": 0.3019607961177826,
-            "a": 0.03999999910593033
+        "boxShadow": [
+          {
+            "color": {
+              "r": 0.09019608050584793,
+              "g": 0.16862745583057404,
+              "b": 0.3019607961177826,
+              "a": 0.07999999821186066
+            },
+            "offset": {
+              "x": 0,
+              "y": 5
+            },
+            "radius": 3
           },
-          "offset": {
-            "x": 0,
-            "y": 3
-          },
-          "radius": 2
-        }
+          {
+            "color": {
+              "r": 0.09019608050584793,
+              "g": 0.16862745583057404,
+              "b": 0.3019607961177826,
+              "a": 0.03999999910593033
+            },
+            "offset": {
+              "x": 0,
+              "y": 3
+            },
+            "radius": 2
+          }
+        ]
       }
     },
     {
@@ -145,19 +175,34 @@
       "styleType": "shadow",
       "cssClassName": "shadow-elevation2",
       "styles": {
-        "boxShadow": {
-          "color": {
-            "r": 0.09019608050584793,
-            "g": 0.16862745583057404,
-            "b": 0.3019607961177826,
-            "a": 0.03999999910593033
+        "boxShadow": [
+          {
+            "color": {
+              "r": 0.09019608050584793,
+              "g": 0.16862745583057404,
+              "b": 0.3019607961177826,
+              "a": 0.07999999821186066
+            },
+            "offset": {
+              "x": 0,
+              "y": 8
+            },
+            "radius": 5
           },
-          "offset": {
-            "x": 0,
-            "y": 5
-          },
-          "radius": 3
-        }
+          {
+            "color": {
+              "r": 0.09019608050584793,
+              "g": 0.16862745583057404,
+              "b": 0.3019607961177826,
+              "a": 0.03999999910593033
+            },
+            "offset": {
+              "x": 0,
+              "y": 5
+            },
+            "radius": 3
+          }
+        ]
       }
     },
     {
@@ -166,19 +211,34 @@
       "styleType": "shadow",
       "cssClassName": "shadow-elevation3",
       "styles": {
-        "boxShadow": {
-          "color": {
-            "r": 0.09019608050584793,
-            "g": 0.16862745583057404,
-            "b": 0.3019607961177826,
-            "a": 0.03999999910593033
+        "boxShadow": [
+          {
+            "color": {
+              "r": 0.09019608050584793,
+              "g": 0.16862745583057404,
+              "b": 0.3019607961177826,
+              "a": 0.07999999821186066
+            },
+            "offset": {
+              "x": 0,
+              "y": 15
+            },
+            "radius": 12
           },
-          "offset": {
-            "x": 0,
-            "y": 8
-          },
-          "radius": 5
-        }
+          {
+            "color": {
+              "r": 0.09019608050584793,
+              "g": 0.16862745583057404,
+              "b": 0.3019607961177826,
+              "a": 0.03999999910593033
+            },
+            "offset": {
+              "x": 0,
+              "y": 8
+            },
+            "radius": 5
+          }
+        ]
       }
     },
     {
@@ -187,19 +247,34 @@
       "styleType": "shadow",
       "cssClassName": "shadow-elevation4",
       "styles": {
-        "boxShadow": {
-          "color": {
-            "r": 0.09019608050584793,
-            "g": 0.16862745583057404,
-            "b": 0.3019607961177826,
-            "a": 0.03999999910593033
+        "boxShadow": [
+          {
+            "color": {
+              "r": 0.09019608050584793,
+              "g": 0.16862745583057404,
+              "b": 0.3019607961177826,
+              "a": 0.07999999821186066
+            },
+            "offset": {
+              "x": 0,
+              "y": 24
+            },
+            "radius": 18
           },
-          "offset": {
-            "x": 0,
-            "y": 18
-          },
-          "radius": 12
-        }
+          {
+            "color": {
+              "r": 0.09019608050584793,
+              "g": 0.16862745583057404,
+              "b": 0.3019607961177826,
+              "a": 0.03999999910593033
+            },
+            "offset": {
+              "x": 0,
+              "y": 18
+            },
+            "radius": 12
+          }
+        ]
       }
     },
     {
@@ -208,19 +283,34 @@
       "styleType": "shadow",
       "cssClassName": "shadow-elevation5",
       "styles": {
-        "boxShadow": {
-          "color": {
-            "r": 0.09019608050584793,
-            "g": 0.16862745583057404,
-            "b": 0.3019607961177826,
-            "a": 0.03999999910593033
+        "boxShadow": [
+          {
+            "color": {
+              "r": 0.09019608050584793,
+              "g": 0.16862745583057404,
+              "b": 0.3019607961177826,
+              "a": 0.07999999821186066
+            },
+            "offset": {
+              "x": 0,
+              "y": 35
+            },
+            "radius": 24
           },
-          "offset": {
-            "x": 0,
-            "y": 24
-          },
-          "radius": 18
-        }
+          {
+            "color": {
+              "r": 0.09019608050584793,
+              "g": 0.16862745583057404,
+              "b": 0.3019607961177826,
+              "a": 0.03999999910593033
+            },
+            "offset": {
+              "x": 0,
+              "y": 24
+            },
+            "radius": 18
+          }
+        ]
       }
     },
     {
@@ -722,19 +812,23 @@
   const getNodeFx = (node, styles) => {
     node.effects.forEach (
       (fx) => {
-        let name = ALIAS_TYPE[fx.type] || fx.type;
+        let type = ALIAS_TYPE[fx.type] || fx.type;
   
-        if (!styles[name]) {
-          styles[name] = {};
+        if (!styles[type]) {
+          styles[type] = [];
         }
   
-        TYPE_STYLES.effect[fx.type].forEach (
-          (style) => {
-            if (fx[style]) {
-              styles[name][style] = fx[style];
+        if (fx.visible) {
+          let objfx = {};
+          TYPE_STYLES.effect[fx.type].forEach (
+            (style) => {
+              if (fx[style]) {
+                objfx[style] = fx[style];
+              }
             }
-          }
-        );
+          );
+          styles[type].push (objfx);
+        }
       }
     );
   }
@@ -939,11 +1033,19 @@
     objColour.g = Math.round (objColour.g * 255);
     objColour.b = Math.round (objColour.b * 255);
 
+    if (objColour.a) {
+      objColour.a = objColour.a.toFixed (2);
+    }
+
     return objColour;
   }
 
   const appendToResult = (string) => {
     areaResults.innerHTML += `<div><code>${string}</code></div>`;
+  }
+
+  const buildStringRgbA = (obj) => {
+    return `rgb${obj.a ? 'a' : ''}(${obj.r}, ${obj.g}, ${obj.b}${obj.a ? ', ' + obj.a : ''})`;
   }
 
   const validateColours = (item) => {
@@ -954,9 +1056,6 @@
 
     let className = `.text-${item.cssClassName}`;
     let texts = document.querySelectorAll (className);
-    if (texts.length === 0) {
-      appendToResult (`<b>${item.name}</b> - <span class="text-secondary">elements not found</span>`)
-    }
     texts.forEach (
       (e) => {
         let estyle = window.getComputedStyle (e);
@@ -978,9 +1077,6 @@
     
     className = `.bg-${item.cssClassName}`;
     let bgs = document.querySelectorAll (className);
-    if (bgs.length === 0) {
-      appendToResult (`${item.name} - <span class="text-secondary">elements not found</span>`)
-    }
     bgs.forEach (
       (e) => {
         let estyle = window.getComputedStyle (e);
@@ -988,13 +1084,13 @@
         if (m[1] && m[1] === "rgba") {
           if (m[2] != item.styles.color.r || m[3] != item.styles.color.g || m[4] != item.styles.color.b || m[5] != item.styles.color.a) {
             e.classList.add ("bot-error");
-            appendToResult (`${e.tagName } ${e.className} <b class="text-white bg-danger">fail</b>`);
+            appendToResult (`${e.tagName } ${e.className} <b class="text-white bg-danger">fail</b> background-color <span class="text-danger">${estyle.backgroundColor}</span> | ${buildStringRgbA (item.styles.color)}`);
           }
         }
         else if (m[6] && m[6] === "rgb") {
           if (m[7] != item.styles.color.r || m[8] != item.styles.color.g || m[9] != item.styles.color.b) {
             e.classList.add ("bot-error");
-            appendToResult (`${e.tagName } ${e.className} <b class="text-white bg-danger">fail</b>`);
+            appendToResult (`${e.tagName } ${e.className} <b class="text-white bg-danger">fail</b> background-color <span class="text-danger">${estyle.backgroundColor}</span> | ${buildStringRgbA (item.styles.color)}`);
           }
         }
       }
@@ -1003,9 +1099,6 @@
 
   const validateText = (item) => {
     let fonts = document.querySelectorAll (`.${item.cssClassName}`);
-    if (fonts.length === 0) {
-      appendToResult (`<b>${item.name}</b> - <span class="text-secondary">elements not found</span>`)
-    }
     fonts.forEach (
       (e) => {
         e.classList.remove ("bot-error");
@@ -1015,7 +1108,7 @@
             if (estyle[style]) {
               if (!estyle[style].includes (item.styles[style])) {
                 e.classList.add ("bot-error");
-                appendToResult (`${e.tagName} ${e.className} <b class="bg-danger text-white">fail</b>: ${style} ${estyle[style]} | ${item.styles[style]}`);
+                appendToResult (`${e.tagName} ${e.className} <b class="bg-danger text-white">fail</b>: ${style} <span class="text-danger">${estyle[style]}</span> | ${item.styles[style]}`);
               }
             }
           }
@@ -1024,16 +1117,45 @@
     );
   }
 
+  const buildStringBoxShadow = (obj) => {
+    return `${obj.offset.x}px ${obj.offset.y}px ${obj.radius}px ${obj.spread ? obj.spread + 'px' : '0px'} rgba(${obj.color.r}, ${obj.color.g}, ${obj.color.b}, ${obj.color.a})`;
+  }
+
   const validateShadow = (item) => {
-    console.log (item.styles);
+    
     let elements = document.querySelectorAll (`.${item.cssClassName}`);
     if (elements.length === 0) {
       appendToResult (`<b>${item.name}</b> - <span class="text-secondary">elements not found</span>`)
     }
+
+    let botShadow = [];
+
+    item.styles.boxShadow.forEach (
+      (s) => {
+        roundColourValue (s.color);
+        botShadow.push (buildStringBoxShadow (s));
+      }
+    );
+
+    let strBoxShadow = botShadow.join (", ");
+    
+    let patt_BoxShadow = /(rgba\(\d+\,\s*\d+\,\s*\d+\,\s*\S+\)|rgb\(\d+\,\s*\d+\,\s*\d+\))\s+(\w+\s+\w+\s+\w+\s*[\w]*)/g;
+
     elements.forEach (
       (e) => {
         let estyle = window.getComputedStyle (e);
+        let groups = [];
+        let m;
+        while (m = patt_BoxShadow.exec (estyle.boxShadow)) {
+          groups.unshift (`${m[2]} ${m[1]}`);
+        }
+        let strestyle = groups.join (", ");
 
+        if (strestyle != strBoxShadow) {
+          e.classList.add ("bot-error");
+          appendToResult (`${e.tagName} ${e.className} <b class="bg-danger text-white">fail</b>: box-shadow <span class="text-danger">${strestyle}</span> | ${strBoxShadow}`);
+        }
+        
       }
     );
   }
@@ -1078,8 +1200,18 @@
     }
   }
 
+  const clearBotError = () => {
+    let errors = document.querySelectorAll (".bot-error");
+    errors.forEach (
+      (e) => {
+        e.classList.remove ("bot-error");
+      }
+    );
+  }
+  
   const startBot = async () => {
 
+    clearBotError ();
     setBtnLock (true);
     
     console.log ('Downloading Figma file...');
@@ -1098,6 +1230,7 @@
   }
 
   const fakeBot = () => {
+    clearBotError ();
     return JSON.parse (JSON.stringify (staticData));
   }
 
@@ -1112,11 +1245,11 @@
   }
 
   const onClickStartBot = async () => {
-    // let dataBot = await startBot ();
-    let dataBot = fakeBot ();
+    let dataBot = await startBot ();
+    // let dataBot = fakeBot ();
     runUiDesignTest (dataBot);
   }
-  
+
   const setupUi = () => {
 
     areaResults = document.getElementById ('content-results');
