@@ -1062,14 +1062,14 @@
         let m = patt_rgb_a.exec (estyle.color);
         if (m[1] && m[1] === "rgba") {
           if (m[2] != item.styles.color.r || m[3] != item.styles.color.g || m[4] != item.styles.color.b || m[5] != item.styles.color.a) {
-            e.classList.add ("bot-error");
             appendToResult (`${e} fail`);
+            e.classList.add ("bot-error");
           }
         }
         else if (m[6] && m[1] === "rgb") {
           if (m[7] != item.styles.color.r || m[8] != item.styles.color.g || m[9] != item.styles.color.b) {
-            e.classList.add ("bot-error");
             appendToResult (`${e} fail`);
+            e.classList.add ("bot-error");
           }
         }
       }
@@ -1083,14 +1083,14 @@
         let m = patt_rgb_a.exec (estyle.backgroundColor);
         if (m[1] && m[1] === "rgba") {
           if (m[2] != item.styles.color.r || m[3] != item.styles.color.g || m[4] != item.styles.color.b || m[5] != item.styles.color.a) {
-            e.classList.add ("bot-error");
             appendToResult (`${e.tagName } ${e.className} <b class="text-white bg-danger">fail</b> background-color <span class="text-danger">${estyle.backgroundColor}</span> | ${buildStringRgbA (item.styles.color)}`);
+            e.classList.add ("bot-error");
           }
         }
         else if (m[6] && m[6] === "rgb") {
           if (m[7] != item.styles.color.r || m[8] != item.styles.color.g || m[9] != item.styles.color.b) {
-            e.classList.add ("bot-error");
             appendToResult (`${e.tagName } ${e.className} <b class="text-white bg-danger">fail</b> background-color <span class="text-danger">${estyle.backgroundColor}</span> | ${buildStringRgbA (item.styles.color)}`);
+            e.classList.add ("bot-error");
           }
         }
       }
@@ -1101,14 +1101,13 @@
     let fonts = document.querySelectorAll (`.${item.cssClassName}`);
     fonts.forEach (
       (e) => {
-        e.classList.remove ("bot-error");
         let estyle = window.getComputedStyle (e);
         Object.keys (item.styles).some (
           (style) => {
             if (estyle[style]) {
               if (!estyle[style].includes (item.styles[style])) {
-                e.classList.add ("bot-error");
                 appendToResult (`${e.tagName} ${e.className} <b class="bg-danger text-white">fail</b>: ${style} <span class="text-danger">${estyle[style]}</span> | ${item.styles[style]}`);
+                e.classList.add ("bot-error");
               }
             }
           }
@@ -1149,8 +1148,8 @@
         let strestyle = groups.join (", ");
 
         if (strestyle != strBoxShadow) {
-          e.classList.add ("bot-error");
           appendToResult (`${e.tagName} ${e.className} <b class="bg-danger text-white">fail</b>: box-shadow <span class="text-danger">${strestyle}</span> | ${strBoxShadow}`);
+          e.classList.add ("bot-error");
         }
         
       }
