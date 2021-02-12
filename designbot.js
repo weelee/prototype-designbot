@@ -1124,9 +1124,6 @@
   const validateShadow = (item) => {
     
     let elements = document.querySelectorAll (`.${item.cssClassName}`);
-    if (elements.length === 0) {
-      appendToResult (`<b>${item.name}</b> - <span class="text-secondary">elements not found</span>`)
-    }
 
     let botShadow = [];
 
