@@ -317,6 +317,7 @@
       "id": "1572:973",
       "name": "BOT|C|button|MasterNormal",
       "cssClassName": "button-masternormal",
+      "styleType": "component",
       "styles": {
         "size": {
           "x": 130.00050354003906,
@@ -423,6 +424,7 @@
       "id": "1572:985",
       "name": "BOT|C|button|MasterCompact",
       "cssClassName": "button-mastercompact",
+      "styleType": "component",
       "styles": {
         "size": {
           "x": 122,
@@ -529,6 +531,7 @@
       "id": "2686:63262",
       "name": "BOT|C|Checkbox|ToggleWithLabel",
       "cssClassName": "checkbox-togglewithlabel",
+      "styleType": "component",
       "styles": {
         "size": {
           "x": 36,
@@ -633,6 +636,7 @@
       "id": "2788:20688",
       "name": "BOT|C|Tabs|Master",
       "cssClassName": "tabs-master",
+      "styleType": "component",
       "styles": {
         "size": {
           "x": 90,
@@ -791,6 +795,8 @@
   const ALIAS_TYPE = {
     DROP_SHADOW: "boxShadow",
   };
+
+  const patt_rgb_a = /(rgba)\((\d+)\,\s*(\d+)\,\s*(\d+)\,\s*(\S+)\)|(rgb)\((\d+)\,\s*(\d+)\,\s*(\d+)\)/;
   
   let btnBot;
   let btnDismissModal;
@@ -1034,7 +1040,7 @@
     objColour.b = Math.round (objColour.b * 255);
 
     if (objColour.a) {
-      objColour.a = objColour.a.toFixed (2);
+      objColour.a = parseFloat (objColour.a).toFixed (2);
     }
 
     return objColour;
@@ -1042,19 +1048,14 @@
 
   const appendToResult = (element, style, wrong, correct) => {
     let row = areaResults.insertRow ();
-    row.innerHTML = `<td><code>&lt;${element}&gt;</code></td><td><code>${style}</code></td><td><code class="text-danger">${wrong}</code></td><td><code class="text-success">${correct}</code></td>`;
+    row.innerHTML = `<td><code>&lt;${element.replace (" bot-error", "")}&gt;</code></td><td><code>${style}</code></td><td><code class="text-danger">${wrong}</code></td><td><code class="text-success">${correct}</code></td>`;
   }
 
   const buildStringRgbA = (obj) => {
     return `rgb${obj.a ? 'a' : ''}(${obj.r}, ${obj.g}, ${obj.b}${obj.a ? ', ' + obj.a : ''})`;
   }
 
-  const validateColours = (item) => {
-
-    roundColourValue (item.styles.color);
-
-    let patt_rgb_a = /(rgba)\((\d+)\,\s*(\d+)\,\s*(\d+)\,\s*(\S+)\)|(rgb)\((\d+)\,\s*(\d+)\,\s*(\d+)\)/;
-
+  const validateStyleColour = (item) => {
     let className = `.text-${item.cssClassName}`;
     let texts = document.querySelectorAll (className);
     texts.forEach (
@@ -1075,8 +1076,10 @@
         }
       }
     );
-    
-    className = `.bg-${item.cssClassName}`;
+  }
+
+  const validateStyleBackgroundColour = (item) => {
+    let className = `.bg-${item.cssClassName}`;
     let bgs = document.querySelectorAll (className);
     bgs.forEach (
       (e) => {
@@ -1096,6 +1099,15 @@
         }
       }
     );
+  }
+
+  const validateColours = (item) => {
+
+    roundColourValue (item.styles.color);
+
+    validateStyleColour (item);
+    validateStyleBackgroundColour (item);
+    
   }
 
   const validateText = (item) => {
@@ -1157,6 +1169,107 @@
     );
   }
 
+  const validateWidthHeight = (item, component) => {
+    let cstyle = window.getComputedStyle (component);
+    let width = parseFloat (cstyle.width);
+    let height = parseFloat (cstyle.height);
+    if (!isNaN (width) && width !== item.styles.size.x || !isNaN (height) && height !== item.styles.size.y) {
+      appendToResult (`${component.tagName.toLowerCase ()} class="${component.className}"`, 'width&times;height', `${width}&times${height}`, `${item.styles.size.x}&times;${item.styles.size.y}`);
+      component.classList.add ("bot-error");
+    }
+  }
+
+  const validateElementBackgroundColor = (bgColour, e) => {
+    let estyle = window.getComputedStyle (e);
+    let m = patt_rgb_a.exec (estyle.backgroundColor);
+    if (m[1] && m[1] === "rgba") {
+      if (m[2] != bgColour.r || m[3] != bgColour.g || m[4] != bgColour.b || m[5] != bgColour.a) {
+        appendToResult (`${e.tagName.toLowerCase ()} class="${e.className}"`, `backgroundColor`, estyle.backgroundColor, buildStringRgbA (bgColour));
+        e.classList.add ("bot-error");
+      }
+    }
+    else if (m[6] && m[6] === "rgb") {
+      if (m[7] != bgColour.r || m[8] != bgColour.g || m[9] != bgColour.b) {
+        appendToResult (`${e.tagName.toLowerCase ()} class="${e.className}"`, `backgroundColor`, estyle.backgroundColor, buildStringRgbA (bgColour));
+        e.classList.add ("bot-error");
+      }
+    }
+  }
+
+  const validateElementRadius = (valueRadius, e) => {
+    let estyle = window.getComputedStyle (e);
+    if (parseFloat (estyle.borderRadius) !== valueRadius) {
+      appendToResult (`${e.tagName.toLowerCase ()} class="${e.className}"`, `borderRadius`, estyle.borderRadius, valueRadius);
+      e.classList.add ("bot-error");
+    }
+  }
+
+  const validatePadding = (style, value, e) => {
+    let estyle = window.getComputedStyle (e);
+    if (parseFloat (estyle[style]) !== value) {
+      appendToResult (`${e.tagName.toLowerCase ()} class="${e.className}"`, style, estyle[style], value);
+      e.classList.add ("bot-error");
+    }
+  }
+
+  const validateComponentStyle = (item) => {
+
+    if (item.styles.color) {
+      roundColourValue (item.styles.color);
+    }
+
+    if (item.styles.backgroundColor) {
+      roundColourValue (item.styles.backgroundColor);
+    }
+
+    if (item.styles.fills && item.styles.fills.length > 0) {
+      item.styles.fills.forEach (
+        (f) => {
+          roundColourValue (f.color);
+        }
+      );
+    }
+
+    let components = document.querySelectorAll (`.${item.cssClassName}`);
+    components.forEach (
+      (c) => {
+        TYPE_STYLES.root.forEach (
+          (style) => {
+
+            if (item.styles[style]) {
+              switch (style) {
+                case 'size':
+                  // validateWidthHeight (item, c);
+                  break;
+
+                case 'backgroundColor':
+                  validateElementBackgroundColor (item.styles[style], c);
+                  break;
+                
+                case 'fills':
+                  break;
+
+                case 'cornerRadius':
+                  validateElementRadius (item.styles[style], c);
+                  break;
+
+                case 'rectangleCornerRadii':
+                  break;
+
+                case 'paddingTop':
+                case 'paddingRight':
+                case 'paddingBottom':
+                case 'paddingLeft':
+                  validatePadding (style, item.styles[style], c);
+                  break;
+              }
+            }
+          }
+        );
+      }
+    );
+  }
+
   const validateDocument = (data) => {
     data.forEach (
       (item) => {
@@ -1174,6 +1287,7 @@
             break;
 
           case 'component':
+            validateComponentStyle (item);
             break;
         }
       }
@@ -1254,12 +1368,16 @@
     modalBot = document.getElementById ('modal-bot');
     displayModal (false);
 
-    btnDismissModal = document.getElementById ('modal-dismiss');
-    btnDismissModal.addEventListener (
-      'click',
-      onClickDismissModal
+    btnDismissModal = document.querySelectorAll ('.btn-modal-dismiss');
+    btnDismissModal.forEach (
+      (e) => {
+        e.addEventListener (
+          'click',
+          onClickDismissModal
+        );
+      }
     );
-    
+
     btnBot = document.getElementById ('buttonDesignBot');
     btnBot.innerHTML = VERBIAGE.btnNormal;
     btnBot.addEventListener (
