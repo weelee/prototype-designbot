@@ -220,7 +220,18 @@ code {
 }
 
 .bot-error {
-  outline-color: #FF0000;
+  outline-color: rgba(255,0,0,.5);
   outline-style: dotted;
-  outline-width: 4px;
+  outline-width: 2px;
+  transition: outline-color .3s;
+}
+
+.bot-error:hover {
+  outline-color: rgb(255,0,0);
+}
+
+
+.table .thead-blue th {
+  background-color: #99ECFF;
+  border-bottom: 2px solid #29BCEB;
 }

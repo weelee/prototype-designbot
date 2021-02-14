@@ -426,6 +426,21 @@
       "cssClassName": "button-mastercompact",
       "styleType": "component",
       "styles": {
+        "boxShadow": [
+          {
+            "color": {
+              "r": 0.09019608050584793,
+              "g": 0.16862745583057404,
+              "b": 0.3019607961177826,
+              "a": 0.03999999910593033
+            },
+            "offset": {
+              "x": 0,
+              "y": 0
+            },
+            "radius": 2
+          }
+        ],
         "size": {
           "x": 122,
           "y": 28
@@ -797,6 +812,7 @@
   };
 
   const patt_rgb_a = /(rgba)\((\d+)\,\s*(\d+)\,\s*(\d+)\,\s*(\S+)\)|(rgb)\((\d+)\,\s*(\d+)\,\s*(\d+)\)/;
+  const patt_BoxShadow = /(rgba\(\d+\,\s*\d+\,\s*\d+\,\s*\S+\)|rgb\(\d+\,\s*\d+\,\s*\d+\))\s+(\w+\s+\w+\s+\w+\s*[\w]*)/g;
   
   let btnBot;
   let btnDismissModal;
@@ -1137,7 +1153,7 @@
     return `${obj.offset.x}px ${obj.offset.y}px ${obj.radius}px ${obj.spread ? obj.spread + 'px' : '0px'} rgba(${obj.color.r}, ${obj.color.g}, ${obj.color.b}, ${obj.color.a})`;
   }
 
-  const validateShadow = (item) => {
+  const validateStyleShadow = (item) => {
     
     let elements = document.querySelectorAll (`.${item.cssClassName}`);
 
@@ -1151,8 +1167,6 @@
     );
 
     let strBoxShadow = botShadow.join (", ");
-    
-    let patt_BoxShadow = /(rgba\(\d+\,\s*\d+\,\s*\d+\,\s*\S+\)|rgb\(\d+\,\s*\d+\,\s*\d+\))\s+(\w+\s+\w+\s+\w+\s*[\w]*)/g;
 
     elements.forEach (
       (e) => {
@@ -1173,12 +1187,10 @@
     );
   }
 
-  const validateWidthHeight = (item, component) => {
-    let cstyle = window.getComputedStyle (component);
-    let width = parseFloat (cstyle.width);
-    let height = parseFloat (cstyle.height);
-    if (!isNaN (width) && width !== item.styles.size.x || !isNaN (height) && height !== item.styles.size.y) {
-      appendToResult (e, `.${item.cssClassName}`, 'width&times;height', `${width}&times${height}`, `${item.styles.size.x}&times;${item.styles.size.y}`);
+  const validateWidthHeight = (item, component, parent = null) => {
+    let cstyle = component.getBoundingClientRect ();
+    if (cstyle.width !== item.styles.size.x || cstyle.height !== item.styles.size.y) {
+      appendToResult (parent || component, `.${item.cssClassName}`, 'width &times; height', `${cstyle.width} &times ${cstyle.height}`, `${item.styles.size.x} &times; ${item.styles.size.y}`);
       component.classList.add ("bot-error");
     }
   }
@@ -1208,12 +1220,151 @@
     }
   }
 
+  const validateElementRadii = (className, radii, e) => {
+    let estyle = window.getComputedStyle (e);
+    if (
+      parseFloat (estyle.borderTopLeftRadius) != radii[0] ||
+      parseFloat (estyle.borderTopRightRadius) != radii[1] ||
+      parseFloat (estyle.borderBottomRightRadius) != radii[2] ||
+      parseFloat (estyle.borderBottomLeftRadius) != radii[3]
+    ) {
+      appendToResult (e, className, `borderRadius`, `${estyle.borderTopLeftRadius} ${estyle.borderTopRightRadius} ${estyle.borderBottomRightRadius} ${estyle.borderBottomLeftRadius}`, radii.join (" "));
+      e.classList.add ("bot-error");
+    }
+  }
+
   const validatePadding = (className, style, value, e) => {
     let estyle = window.getComputedStyle (e);
     if (parseFloat (estyle[style]) !== value) {
       appendToResult (e, className, style, estyle[style], value);
       e.classList.add ("bot-error");
     }
+  }
+
+  const validateShadow = (className, styleShadow, e) => {
+    let estyle = window.getComputedStyle (e);
+    if (estyle.boxShadow) {
+      let botShadow = [];
+      styleShadow.forEach (
+        (s) => {
+          roundColourValue (s.color);
+          botShadow.push (buildStringBoxShadow (s));
+        }
+      );
+      let strBoxShadow = botShadow.join (", ");
+  
+      let groups = [];
+      let m;
+      while (m = patt_BoxShadow.exec (estyle.boxShadow)) {
+        groups.unshift (`${m[2]} ${m[1]}`);
+      }
+      let strestyle = groups.length > 0 ? groups.join (", ") : "none";
+  
+      if (strestyle != strBoxShadow) {
+        appendToResult (e, className, `boxShadow`, strestyle, strBoxShadow);
+        e.classList.add ("bot-error");
+      }
+    }
+  }
+
+  const validateComponentChild = (parent, child, item) => {
+
+    let estyle = window.getComputedStyle (child);
+    let botStyle;
+    switch (item.cssClassName) {
+      case "label":
+        TYPE_STYLES.text.forEach (
+          (style) => {
+            botStyle = item.styles[style];
+
+            switch (botStyle) {
+              case "TITLE":
+                botStyle = "capitalize";
+                break;
+
+              case "UPPERCASE":
+                botStyle = "uppercase";
+                break;
+
+              case "LOWERCASE":
+                botStyle = "lowercase";
+                break;
+
+              case "INITIAL":
+                botStyle = "initial";
+                break;
+            }
+
+            switch (style) {
+              case "textCase":
+                style = "textTransform";
+                break;
+
+              case "lineHeightPx":
+                style = "lineHeight";
+                break;
+
+              case "textAlignHorizontal":
+                style = "textAligh";
+                break;
+
+              case "paragraphSpacing":
+                style = "marginBottom";
+                break;
+
+              default:
+                break;
+            }
+
+            if (botStyle && estyle[style] && !estyle[style].includes (botStyle)) {
+              appendToResult (parent, `.${item.cssClassName}`, style, estyle[style], botStyle);
+            }
+          }
+        );
+        break;
+      
+      case "before":
+        break;
+
+      case "after":
+        break;
+
+      default:
+        TYPE_STYLES.root.forEach (
+          (style) => {
+            botStyle = item.styles[style];
+            switch (style) {
+              case "size":
+                validateWidthHeight (item, child, parent);
+                break;
+
+              case "backgroundColor":
+                validateElementBackgroundColor (item.cssClassName, item.styles[style], child);
+                break;
+              
+              default:
+                if (botStyle && botStyle != estyle[style]) {
+                  appendToResult (parent, `.${item.cssClassName}`, style, estyle[style], botStyle);
+                }
+                break;
+            }
+          }
+        );
+        break;
+    }
+  }
+
+  const validateComponentChildren = (component, item) => {
+    item.children.forEach (
+      (childStyle) => {
+        let cChildren = component.querySelectorAll (`.${childStyle.cssClassName}`);
+        cChildren.forEach (
+          (cChild) => {
+            validateComponentChild (component, cChild, childStyle);
+          }
+        );
+      }
+    );
   }
 
   const validateComponentStyle = (item) => {
@@ -1243,6 +1394,7 @@
             if (item.styles[style]) {
               switch (style) {
                 case 'size':
+                  /* size is dynamic */
                   // validateWidthHeight (item, c);
                   break;
 
@@ -1258,6 +1410,7 @@
                   break;
 
                 case 'rectangleCornerRadii':
+                  validateElementRadii (`.${item.cssClassName}`, item.styles[style], c);
                   break;
 
                 case 'paddingTop':
@@ -1270,6 +1423,14 @@
             }
           }
         );
+
+        if (item.styles.boxShadow) {
+          validateShadow (`.${item.cssClassName}`, item.styles.boxShadow, c);
+        }
+
+        if (item.children) {
+          validateComponentChildren (c, item);
+        }
       }
     );
   }
@@ -1287,7 +1448,7 @@
             break;
 
           case 'shadow':
-            validateShadow (item);
+            validateStyleShadow (item);
             break;
 
           case 'component':
