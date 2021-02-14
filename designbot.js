@@ -1221,15 +1221,17 @@
   }
 
   const validateElementRadii = (className, radii, e) => {
-    let estyle = window.getComputedStyle (e);
-    if (
-      parseFloat (estyle.borderTopLeftRadius) != radii[0] ||
-      parseFloat (estyle.borderTopRightRadius) != radii[1] ||
-      parseFloat (estyle.borderBottomRightRadius) != radii[2] ||
-      parseFloat (estyle.borderBottomLeftRadius) != radii[3]
-    ) {
-      appendToResult (e, className, `borderRadius`, `${estyle.borderTopLeftRadius} ${estyle.borderTopRightRadius} ${estyle.borderBottomRightRadius} ${estyle.borderBottomLeftRadius}`, radii.join (" "));
-      e.classList.add ("bot-error");
+    if (radii && radii.length === 4) {
+      let estyle = window.getComputedStyle (e);
+      if (
+        parseFloat (estyle.borderTopLeftRadius) != radii[0] ||
+        parseFloat (estyle.borderTopRightRadius) != radii[1] ||
+        parseFloat (estyle.borderBottomRightRadius) != radii[2] ||
+        parseFloat (estyle.borderBottomLeftRadius) != radii[3]
+      ) {
+        appendToResult (e, className, `borderRadius`, `${estyle.borderTopLeftRadius} ${estyle.borderTopRightRadius} ${estyle.borderBottomRightRadius} ${estyle.borderBottomLeftRadius}`, radii.join (" "));
+        e.classList.add ("bot-error");
+      }
     }
   }
 
@@ -1265,6 +1267,40 @@
         e.classList.add ("bot-error");
       }
     }
+  }
+
+  const validatePseudo = (parent, pos, item) => {
+    let children = parent.children;
+    children = Array.from (children);
+    children.forEach (
+      (sibling) => {
+        let pstyle = window.getComputedStyle (sibling, `:${pos}`);
+        if (pstyle.content != "none") {
+          TYPE_STYLES.root.forEach (
+            (style) => {
+              switch (style) {
+                case "size":
+                  // validateWidthHeight (item, child, parent);
+                  break;
+  
+                case "backgroundColor":
+                  break;
+  
+                case "rectangleCornerRadii":
+                  break;
+                
+                default:
+                  console.log (style, item[style], pstyle[style]);
+                  if (item[style] && pstyle[style] && item[style] !== pstyle[style]) {
+                    appendToResult (parent, `${item.cssClassName} ${sibling.tagName}::before`, style, pstyle[style], item[style]);
+                  }
+                  break;
+              }
+            }
+          );
+        }
+      }
+    );
   }
 
   const validateComponentChild = (parent, child, item) => {
@@ -1323,12 +1359,6 @@
         );
         break;
       
-      case "before":
-        break;
-
-      case "after":
-        break;
-
       default:
         TYPE_STYLES.root.forEach (
           (style) => {
@@ -1340,6 +1370,10 @@
 
               case "backgroundColor":
                 validateElementBackgroundColor (item.cssClassName, item.styles[style], child);
+                break;
+
+              case "rectangleCornerRadii":
+                validateElementRadii (`${item.cssClassName}`, item.styles[style], child);
                 break;
               
               default:
@@ -1357,12 +1391,17 @@
   const validateComponentChildren = (component, item) => {
     item.children.forEach (
       (childStyle) => {
-        let cChildren = component.querySelectorAll (`.${childStyle.cssClassName}`);
-        cChildren.forEach (
-          (cChild) => {
-            validateComponentChild (component, cChild, childStyle);
-          }
-        );
+        if ((['before', 'after']).indexOf (childStyle.cssClassName) > -1) {
+          validatePseudo (component, childStyle.cssClassName, childStyle);
+        }
+        else {
+          let cChildren = component.querySelectorAll (`.${childStyle.cssClassName}`);
+          cChildren.forEach (
+            (cChild) => {
+              validateComponentChild (component, cChild, childStyle);
+            }
+          );
+        }
       }
     );
   }
@@ -1521,8 +1560,8 @@
   }
 
   const onClickStartBot = async () => {
-    let dataBot = await startBot ();
-    // let dataBot = fakeBot ();
+    // let dataBot = await startBot ();
+    let dataBot = fakeBot ();
     runUiDesignTest (dataBot);
   }
 
