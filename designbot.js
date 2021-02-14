@@ -1046,13 +1046,13 @@
     return objColour;
   }
 
-  const appendToResult = (element, style, wrong, correct) => {
+  const appendToResult = (element, className, style, wrong, correct) => {
     let e = element.cloneNode (true);
     e.classList.remove ("bot-error");
     let row = areaResults.insertRow ();
     let cellement = row.insertCell (0);
     cellement.appendChild (e);
-    row.innerHTML += `<td><code>${style}</code></td><td><code class="text-danger">${wrong}</code></td><td><code class="text-success">${correct}</code></td>`;
+    row.innerHTML += `<td><code class="text-muted">${className}</code></td><td><code>${style}</code></td><td><code class="text-danger">${wrong}</code></td><td><code class="text-success">${correct}</code></td>`;
   }
 
   const buildStringRgbA = (obj) => {
@@ -1068,13 +1068,13 @@
         let m = patt_rgb_a.exec (estyle.color);
         if (m[1] && m[1] === "rgba") {
           if (m[2] != item.styles.color.r || m[3] != item.styles.color.g || m[4] != item.styles.color.b || m[5] != item.styles.color.a) {
-            appendToResult (e, `color`, estyle.color, buildStringColor (item.styles.color));
+            appendToResult (e, className, `color`, estyle.color, buildStringRgbA (item.styles.color));
             e.classList.add ("bot-error");
           }
         }
-        else if (m[6] && m[1] === "rgb") {
+        else if (m[6] && m[6] === "rgb") {
           if (m[7] != item.styles.color.r || m[8] != item.styles.color.g || m[9] != item.styles.color.b) {
-            appendToResult (e, `color`, estyle.color, buildStringColor (item.styles.color));
+            appendToResult (e, className, `color`, estyle.color, buildStringRgbA (item.styles.color));
             e.classList.add ("bot-error");
           }
         }
@@ -1091,13 +1091,13 @@
         let m = patt_rgb_a.exec (estyle.backgroundColor);
         if (m[1] && m[1] === "rgba") {
           if (m[2] != item.styles.color.r || m[3] != item.styles.color.g || m[4] != item.styles.color.b || m[5] != item.styles.color.a) {
-            appendToResult (e, `backgroundColor`, estyle.backgroundColor, buildStringRgbA (item.styles.color));
+            appendToResult (e, className, `backgroundColor`, estyle.backgroundColor, buildStringRgbA (item.styles.color));
             e.classList.add ("bot-error");
           }
         }
         else if (m[6] && m[6] === "rgb") {
           if (m[7] != item.styles.color.r || m[8] != item.styles.color.g || m[9] != item.styles.color.b) {
-            appendToResult (e, `backgroundColor`, estyle.backgroundColor, buildStringRgbA (item.styles.color));
+            appendToResult (e, className, `backgroundColor`, estyle.backgroundColor, buildStringRgbA (item.styles.color));
             e.classList.add ("bot-error");
           }
         }
@@ -1123,7 +1123,7 @@
           (style) => {
             if (estyle[style]) {
               if (!estyle[style].includes (item.styles[style])) {
-                appendToResult (e, style, estyle[style], item.styles[style]),
+                appendToResult (e, `.${item.cssClassName}`, style, estyle[style], item.styles[style]),
                 e.classList.add ("bot-error");
               }
             }
@@ -1165,7 +1165,7 @@
         let strestyle = groups.join (", ");
 
         if (strestyle != strBoxShadow) {
-          appendToResult (e, `boxShadow`, strestyle, strBoxShadow);
+          appendToResult (e, `.${item.cssClassName}`, `boxShadow`, strestyle, strBoxShadow);
           e.classList.add ("bot-error");
         }
         
@@ -1178,40 +1178,40 @@
     let width = parseFloat (cstyle.width);
     let height = parseFloat (cstyle.height);
     if (!isNaN (width) && width !== item.styles.size.x || !isNaN (height) && height !== item.styles.size.y) {
-      appendToResult (e, 'width&times;height', `${width}&times${height}`, `${item.styles.size.x}&times;${item.styles.size.y}`);
+      appendToResult (e, `.${item.cssClassName}`, 'width&times;height', `${width}&times${height}`, `${item.styles.size.x}&times;${item.styles.size.y}`);
       component.classList.add ("bot-error");
     }
   }
 
-  const validateElementBackgroundColor = (bgColour, e) => {
+  const validateElementBackgroundColor = (className, bgColour, e) => {
     let estyle = window.getComputedStyle (e);
     let m = patt_rgb_a.exec (estyle.backgroundColor);
     if (m[1] && m[1] === "rgba") {
       if (m[2] != bgColour.r || m[3] != bgColour.g || m[4] != bgColour.b || m[5] != bgColour.a) {
-        appendToResult (e, `backgroundColor`, estyle.backgroundColor, buildStringRgbA (bgColour));
+        appendToResult (e, className, `backgroundColor`, estyle.backgroundColor, buildStringRgbA (bgColour));
         e.classList.add ("bot-error");
       }
     }
     else if (m[6] && m[6] === "rgb") {
       if (m[7] != bgColour.r || m[8] != bgColour.g || m[9] != bgColour.b) {
-        appendToResult (e, `backgroundColor`, estyle.backgroundColor, buildStringRgbA (bgColour));
+        appendToResult (e, className, `backgroundColor`, estyle.backgroundColor, buildStringRgbA (bgColour));
         e.classList.add ("bot-error");
       }
     }
   }
 
-  const validateElementRadius = (valueRadius, e) => {
+  const validateElementRadius = (className, valueRadius, e) => {
     let estyle = window.getComputedStyle (e);
     if (parseFloat (estyle.borderRadius) !== valueRadius) {
-      appendToResult (e, `borderRadius`, estyle.borderRadius, valueRadius);
+      appendToResult (e, className, `borderRadius`, estyle.borderRadius, valueRadius);
       e.classList.add ("bot-error");
     }
   }
 
-  const validatePadding = (style, value, e) => {
+  const validatePadding = (className, style, value, e) => {
     let estyle = window.getComputedStyle (e);
     if (parseFloat (estyle[style]) !== value) {
-      appendToResult (e, style, estyle[style], value);
+      appendToResult (e, className, style, estyle[style], value);
       e.classList.add ("bot-error");
     }
   }
@@ -1247,14 +1247,14 @@
                   break;
 
                 case 'backgroundColor':
-                  validateElementBackgroundColor (item.styles[style], c);
+                  validateElementBackgroundColor (`.${item.cssClassName}`, item.styles[style], c);
                   break;
                 
                 case 'fills':
                   break;
 
                 case 'cornerRadius':
-                  validateElementRadius (item.styles[style], c);
+                  validateElementRadius (`.${item.cssClassName}`, item.styles[style], c);
                   break;
 
                 case 'rectangleCornerRadii':
@@ -1264,7 +1264,7 @@
                 case 'paddingRight':
                 case 'paddingBottom':
                 case 'paddingLeft':
-                  validatePadding (style, item.styles[style], c);
+                  validatePadding (`.${item.cssClassName}`, style, item.styles[style], c);
                   break;
               }
             }
