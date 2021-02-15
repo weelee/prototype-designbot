@@ -229,9 +229,3 @@ code {
 .bot-error:hover {
   outline-color: rgb(255,0,0);
 }
-
-
-.table .thead-blue th {
-  background-color: #99ECFF;
-  border-bottom: 2px solid #29BCEB;
-}

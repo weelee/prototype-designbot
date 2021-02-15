@@ -593,7 +593,7 @@
                 }
               }
             ],
-            "cornerRadius": 10,
+            "kornerRadius": 10,
             "rectangleCornerRadii": [
               10,
               10,
@@ -622,7 +622,7 @@
                 }
               }
             ],
-            "cornerRadius": 16,
+            "kornerRadius": 16,
             "rectangleCornerRadii": [
               16,
               16,
@@ -1082,17 +1082,9 @@
       (e) => {
         let estyle = window.getComputedStyle (e);
         let m = patt_rgb_a.exec (estyle.color);
-        if (m[1] && m[1] === "rgba") {
-          if (m[2] != item.styles.color.r || m[3] != item.styles.color.g || m[4] != item.styles.color.b || m[5] != item.styles.color.a) {
-            appendToResult (e, className, `color`, estyle.color, buildStringRgbA (item.styles.color));
-            e.classList.add ("bot-error");
-          }
-        }
-        else if (m[6] && m[6] === "rgb") {
-          if (m[7] != item.styles.color.r || m[8] != item.styles.color.g || m[9] != item.styles.color.b) {
-            appendToResult (e, className, `color`, estyle.color, buildStringRgbA (item.styles.color));
-            e.classList.add ("bot-error");
-          }
+        if (!areColourObjectsSame (m, item.styles.color)) {
+          appendToResult (e, className, `color`, estyle.color, buildStringRgbA (item.styles.color));
+          e.classList.add ("bot-error");
         }
       }
     );
@@ -1105,23 +1097,15 @@
       (e) => {
         let estyle = window.getComputedStyle (e);
         let m = patt_rgb_a.exec (estyle.backgroundColor);
-        if (m[1] && m[1] === "rgba") {
-          if (m[2] != item.styles.color.r || m[3] != item.styles.color.g || m[4] != item.styles.color.b || m[5] != item.styles.color.a) {
-            appendToResult (e, className, `backgroundColor`, estyle.backgroundColor, buildStringRgbA (item.styles.color));
-            e.classList.add ("bot-error");
-          }
-        }
-        else if (m[6] && m[6] === "rgb") {
-          if (m[7] != item.styles.color.r || m[8] != item.styles.color.g || m[9] != item.styles.color.b) {
-            appendToResult (e, className, `backgroundColor`, estyle.backgroundColor, buildStringRgbA (item.styles.color));
-            e.classList.add ("bot-error");
-          }
+        if (!areColourObjectsSame (m, item.styles.color)) {
+          appendToResult (e, className, `backgroundColor`, estyle.backgroundColor, buildStringRgbA (item.styles.color));
+          e.classList.add ("bot-error");
         }
       }
     );
   }
 
-  const validateColours = (item) => {
+  const validateStyleColours = (item) => {
 
     roundColourValue (item.styles.color);
 
@@ -1130,7 +1114,7 @@
     
   }
 
-  const validateText = (item) => {
+  const validateStyleText = (item) => {
     let fonts = document.querySelectorAll (`.${item.cssClassName}`);
     fonts.forEach (
       (e) => {
@@ -1195,20 +1179,27 @@
     }
   }
 
-  const validateElementBackgroundColor = (className, bgColour, e) => {
-    let estyle = window.getComputedStyle (e);
-    let m = patt_rgb_a.exec (estyle.backgroundColor);
+  const areColourObjectsSame = (m, objColour) => {
     if (m[1] && m[1] === "rgba") {
-      if (m[2] != bgColour.r || m[3] != bgColour.g || m[4] != bgColour.b || m[5] != bgColour.a) {
-        appendToResult (e, className, `backgroundColor`, estyle.backgroundColor, buildStringRgbA (bgColour));
-        e.classList.add ("bot-error");
+      if (m[2] != objColour.r || m[3] != objColour.g || m[4] != objColour.b || m[5] != objColour.a) {
+        return false;
       }
     }
     else if (m[6] && m[6] === "rgb") {
-      if (m[7] != bgColour.r || m[8] != bgColour.g || m[9] != bgColour.b) {
-        appendToResult (e, className, `backgroundColor`, estyle.backgroundColor, buildStringRgbA (bgColour));
-        e.classList.add ("bot-error");
+      if (m[7] != objColour.r || m[8] != objColour.g || m[9] != objColour.b) {
+        return false;
       }
+    }
+
+    return true;
+  }
+
+  const validateElementBackgroundColor = (className, bgColour, e) => {
+    let estyle = window.getComputedStyle (e);
+    let m = patt_rgb_a.exec (estyle.backgroundColor);
+    if (!areColourObjectsSame (m, bgColour)) {
+      appendToResult (e, className, `backgroundColor`, estyle.backgroundColor, buildStringRgbA (bgColour));
+      e.classList.add ("bot-error");
     }
   }
 
@@ -1280,19 +1271,83 @@
             (style) => {
               switch (style) {
                 case "size":
-                  // validateWidthHeight (item, child, parent);
+                  let wh = { 
+                    w: parseFloat (pstyle.width),
+                    h: parseFloat (pstyle.height),
+                  };
+                  if (item.styles[style].x != wh.w || item.styles[style].y != wh.h) {
+                    appendToResult (parent, `${sibling.tagName.toLowerCase()}::${item.cssClassName}`, 'width &times; height', `${wh.w} &times ${wh.h}`, `${item.styles[style].x} &times; ${item.styles[style].y}`);
+                    parent.classList.add ("bot-error");
+                  }
                   break;
-  
+
                 case "backgroundColor":
+                  if (item.styles[style] && pstyle[style]) {
+                    roundColourValue (item.styles[style]);
+                    let m = patt_rgb_a.exec (pstyle.backgroundColor);
+                    if (!areColourObjectsSame (m, item.styles[style])) {
+                      appendToResult (parent, `${sibling.tagName.toLowerCase()}::${item.cssClassName}`, 'backgroundColor', estyle.backgroundColor, buildStringRgbA (item.styles[style]));
+                      parent.classList.add ("bot-error");
+                    }
+                  }
                   break;
+
+                case "fills":
+                  if (item.styles[style] && item.styles[style].length > 0) {
+                    item.styles[style].forEach (
+                      (f) => {
+                        roundColourValue (f.color);
+                        let m = patt_rgb_a.exec (pstyle.backgroundColor);
+                        if (!areColourObjectsSame (m, f.color)) {
+                          appendToResult (parent, `${sibling.tagName.toLowerCase()}::${item.cssClassName}`, 'backgroundColor', pstyle.backgroundColor, buildStringRgbA (f.color));
+                          parent.classList.add ("bot-error");
+                        }
+                      }
+                    );
+                  }
   
+                case "cornerRadius":
+                  if (!item.styles.rectangleCornerRadii || item.styles.rectangleCornerRadii && item.styles.rectangleCornerRadii.length === 0) {
+                    let pr = parseFloat (pstyle.borderRadius);
+                    if (!isNaN (pr) && pr != item.styles[style]) {
+                      appendToResult (parent, `${sibling.tagName.toLowerCase()}::${item.cssClassName}`, `borderRadius`, `${pr}`, `${item.styles[style] || '0'}`);
+                      parent.classList.add ("bot-error");
+                    }
+                  }
+                  break;
+    
                 case "rectangleCornerRadii":
+                  if (!item.styles.cornerRadius) {
+                    if (
+                      parseFloat (pstyle.borderTopLeftRadius) != item.styles[style][0] ||
+                      parseFloat (pstyle.borderTopRightRadius) != item.styles[style][1] ||
+                      parseFloat (pstyle.borderBottomRightRadius) != item.styles[style][2] ||
+                      parseFloat (pstyle.borderBottomLeftRadius) != item.styles[style][3]
+                    ) {
+                      appendToResult (parent, `${sibling.tagName.toLowerCase()}::${item.cssClassName}`, `borderRadius`, `${pstyle.borderTopLeftRadius} ${pstyle.borderTopRightRadius} ${pstyle.borderBottomRightRadius} ${pstyle.borderBottomLeftRadius}`, item.styles[style].join (" "));
+                      parent.classList.add ("bot-error");
+                    }
+                  }
+                  break;
+
+                case "paddingTop":
+                case "paddingRight":
+                case "paddingBottom":
+                case "paddingLeft":
+                  let pp = parseFloat (pstyle[style]);
+                  pp = isNaN (pp) ? 0 : pp;
+                  let ip = item.styles[style] || 0;
+                  if (pp != ip) {
+                    appendToResult (parent, `${sibling.tagName.toLowerCase()}::${item.cssClassName}`, style, pp, ip);
+                    parent.classList.add ("bot-error");
+                  }
                   break;
                 
                 default:
-                  console.log (style, item[style], pstyle[style]);
-                  if (item[style] && pstyle[style] && item[style] !== pstyle[style]) {
-                    appendToResult (parent, `${item.cssClassName} ${sibling.tagName}::before`, style, pstyle[style], item[style]);
+                  console.log (style, pstyle[style], item.styles[style]);
+                  if (item.styles[style] && pstyle[style] && item.styles[style] !== pstyle[style]) {
+                    appendToResult (parent, `${item.cssClassName} ${sibling.tagName}::${item.cssClassName}`, style, pstyle[style], item.styles[style]);
+                    parent.classList.add ("bot-error");
                   }
                   break;
               }
@@ -1479,11 +1534,11 @@
       (item) => {
         switch (item.styleType) {
           case 'color':
-            validateColours (item);
+            validateStyleColours (item);
             break;
 
           case 'text':
-            validateText (item);
+            validateStyleText (item);
             break;
 
           case 'shadow':
