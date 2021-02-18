@@ -792,6 +792,7 @@
         'color',
         'offset',
         'radius',
+        'spread',
       ]
     },
     container: [
