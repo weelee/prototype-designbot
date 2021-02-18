@@ -1062,8 +1062,34 @@
     return objColour;
   }
 
+  const makeid = (length) => {
+    var result = '';
+    var characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+    var charactersLength = characters.length;
+    for (var i = 0; i < length; i++) {
+       result += characters.charAt (Math.floor (Math.random () * charactersLength));
+    }
+    return result;
+ }
+
   const appendToResult = (element, className, style, wrong, correct) => {
     let e = element.cloneNode (true);
+    
+    let ids = e.querySelectorAll ("[id]");
+    ids.forEach (
+      (ie) => {
+        let id = ie.getAttribute ("id");
+        let newid = `${id}--${makeid (9)}`;
+        ie.setAttribute ("id", newid);
+        let fors = e.querySelectorAll ('label[for=' + id + ']');
+        fors.forEach (
+          (fe) => {
+            fe.setAttribute ("for", newid);
+          }
+        );
+      }
+    );
+    
     e.classList.remove ("bot-error");
     let row = areaResults.insertRow ();
     let cellement = row.insertCell (0);
@@ -1615,8 +1641,8 @@
   }
 
   const onClickStartBot = async () => {
-    let dataBot = await startBot ();
-    // let dataBot = fakeBot ();
+    // let dataBot = await startBot ();
+    let dataBot = fakeBot ();
     runUiDesignTest (dataBot);
   }
 
