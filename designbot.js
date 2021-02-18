@@ -1641,8 +1641,8 @@
   }
 
   const onClickStartBot = async () => {
-    // let dataBot = await startBot ();
-    let dataBot = fakeBot ();
+    let dataBot = await startBot ();
+    // let dataBot = fakeBot ();
     runUiDesignTest (dataBot);
   }
 
