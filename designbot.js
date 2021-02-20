@@ -757,7 +757,7 @@
 
   const VERBIAGE = {
     btnNormal: "Execute Design Bot",
-    btnLoading: "Downloading...",
+    btnLoading: "Running...",
   };  
 
   const FILE_ID = 'AMeqNtcKKLoCWLJJUHOZSq';
