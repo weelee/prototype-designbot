@@ -958,11 +958,12 @@
   
     children.forEach (
       (child) => {
+
         TYPE_STYLES.container.forEach (
           (style) => {
             if (child[style] !== undefined) {
               if (Array.isArray (child[style]) && child[style].length === 0) {
-                    
+                
               }
               else {
                 styles[style] = child[style];
@@ -1442,6 +1443,7 @@
         break;
       
       default:
+
         TYPE_STYLES.root.forEach (
           (style) => {
             botStyle = item.styles[style];
@@ -1451,11 +1453,27 @@
                 break;
 
               case "backgroundColor":
-                validateElementBackgroundColor (item.cssClassName, item.styles[style], child);
+                if (botStyle) {
+                  validateElementBackgroundColor (`.${item.cssClassName}`, botStyle, child);
+                }
+                break;
+
+              case "fills":
+                if (Array.isArray (item.styles[style]) && item.styles[style].length > 0) {
+                  item.styles[style].forEach (
+                    (f) => {
+                      let itemColour = roundColourValue (f.color);
+                      validateElementBackgroundColor (`.${item.cssClassName}`, itemColour, child);
+                    }
+                  );
+                }
+
                 break;
 
               case "rectangleCornerRadii":
-                validateElementRadii (`${item.cssClassName}`, item.styles[style], child);
+                if (botStyle) {
+                  validateElementRadii (`${item.cssClassName}`, botStyle, child);
+                }
                 break;
               
               default:
@@ -1642,8 +1660,7 @@
   }
 
   const onClickStartBot = async () => {
-    let dataBot = await startBot ();
-    // let dataBot = fakeBot ();
+    let dataBot = window.location.hostname === "localhost" ? fakeBot () : await startBot ();
     runUiDesignTest (dataBot);
   }
 
