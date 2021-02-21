@@ -1427,9 +1427,11 @@
                 style = "textAligh";
                 break;
 
+              /*
               case "paragraphSpacing":
                 style = "marginBottom";
                 break;
+              */
 
               default:
                 break;
